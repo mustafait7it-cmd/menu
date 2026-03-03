@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>منيو رياحين كافيه</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #B8832A;
+    --gold-light: #D4A44C;
+    --gold-dark: #8B6520;
+    --gold-bg: #FDF6E9;
+    --gold-border: #E8C97A;
+    --white: #FFFFFF;
+    --off-white: #F8F7F5;
+    --gray1: #F2F2F0;
+    --text: #1C1C1C;
+    --text2: #555550;
+    --text3: #999990;
+    --red: #C0392B;
+    --shadow: rgba(0,0,0,0.07);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--off-white); font-family:'Cairo',sans-serif; color:var(--text); min-height:100vh; overflow-x:hidden; padding-bottom:130px; }
+  .container { max-width:480px; margin:0 auto; }
+
+  /* HEADER */
+  .header { background:var(--white); text-align:center; padding:22px 20px 16px; border-bottom:1px solid #EEECE6; position:sticky; top:0; z-index:100; box-shadow:0 2px 10px var(--shadow); }
+  .header-top { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:8px; }
+  .logo-circle { width:50px; height:50px; border-radius:50%; border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; background:var(--gold-bg); font-family:'Amiri',serif; font-size:22px; font-weight:700; color:var(--gold); flex-shrink:0; }
+  .header-titles { text-align:right; }
+  .cafe-name-ar { font-family:'Amiri',serif; font-size:22px; font-weight:700; color:var(--text); }
+  .cafe-name-en { font-size:10px; color:var(--text3); letter-spacing:2px; text-transform:uppercase; }
+  .ramadan-badge { display:inline-block; background:var(--gold-bg); border:1px solid var(--gold-border); color:var(--gold); font-size:11px; font-weight:700; padding:3px 14px; border-radius:20px; }
+
+  /* TABS */
+  .tabs { display:flex; background:var(--white); border-bottom:2px solid #EEECE6; position:sticky; top:100px; z-index:99; }
+  .tab { flex:1; padding:13px 8px; border:none; background:transparent; color:var(--text3); font-family:'Cairo',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; display:flex; flex-direction:column; align-items:center; gap:3px; border-bottom:3px solid transparent; margin-bottom:-2px; }
+  .tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+  .tab-icon { font-size:18px; }
+
+  /* SECTIONS */
+  .menu-section { display:none; padding:14px; animation:fadeUp 0.3s ease; }
+  .menu-section.active { display:block; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-label { font-size:11px; font-weight:700; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .section-label::after { content:''; flex:1; height:1px; background:#EEECE6; }
+
+  /* MENU CARDS */
+  .menu-card { background:var(--white); border-radius:16px; padding:16px; margin-bottom:12px; border:1.5px solid #EEECE6; box-shadow:0 2px 8px var(--shadow); }
+  .menu-card.featured { border-color:var(--gold-border); background:linear-gradient(135deg,#FFFDF7,#FDF6E9); }
+
+  .card-top { margin-bottom:8px; }
+  .item-name { font-family:'Amiri',serif; font-size:20px; font-weight:700; color:var(--text); }
+  .featured-tag { display:inline-flex; align-items:center; gap:4px; background:#FFF3E0; border:1px solid #FFD08A; color:#E65100; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; margin-top:4px; }
+  .item-desc { font-size:12.5px; color:var(--text2); line-height:1.85; margin-bottom:10px; }
+  .includes { font-size:11px; color:var(--gold); font-weight:700; display:block; margin-bottom:3px; }
+
+  .card-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid #F3F3F0; }
+  .price { font-size:19px; font-weight:900; color:var(--gold); }
+  .price span { font-size:12px; color:var(--text3); font-weight:400; }
+
+  /* COUNTER */
+  .counter { display:flex; align-items:center; background:var(--gray1); border-radius:30px; overflow:hidden; border:1.5px solid #E5E5E0; }
+  .counter-btn { width:36px; height:36px; border:none; background:transparent; font-size:18px; font-weight:700; cursor:pointer; color:var(--text); display:flex; align-items:center; justify-content:center; user-select:none; transition:background 0.15s; }
+  .counter-btn.add { background:var(--gold); color:#fff; border-radius:0 28px 28px 0; font-size:20px; }
+  .counter-btn.add:active { background:var(--gold-dark); }
+  .counter-btn.minus:active { background:#E5E5E0; }
+  .counter-val { min-width:30px; text-align:center; font-size:15px; font-weight:700; }
+
+  /* OMELETTE GRID */
+  .sub-title { font-family:'Amiri',serif; font-size:18px; font-weight:700; color:var(--text); margin:18px 0 10px; display:flex; align-items:center; gap:8px; }
+  .sub-title::before { content:''; width:4px; height:20px; background:var(--gold); border-radius:2px; }
+
+  .omelette-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mini-card { background:var(--white); border:1.5px solid #EEECE6; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 4px var(--shadow); }
+  .mini-name { font-size:13px; font-weight:600; color:var(--text); line-height:1.3; }
+  .mini-bottom { display:flex; justify-content:space-between; align-items:center; }
+  .mini-price { font-size:15px; font-weight:900; color:var(--gold); }
+  .mini-price span { font-size:10px; color:var(--text3); font-weight:400; }
+  .mini-counter.counter .counter-btn { width:28px; height:28px; font-size:15px; }
+  .mini-counter.counter .counter-btn.add { font-size:16px; }
+  .mini-counter.counter .counter-val { min-width:22px; font-size:13px; }
+
+  /* CART BAR */
+  .cart-bar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:480px; background:var(--white); border-top:1px solid #EEECE6; padding:12px 16px 20px; box-shadow:0 -4px 20px rgba(0,0,0,0.1); z-index:200; transition:transform 0.3s ease; }
+  .cart-bar.hidden { transform:translateX(-50%) translateY(110%); }
+  .cart-summary { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .cart-count { font-size:12px; color:var(--text2); font-weight:600; }
+  .cart-count strong { color:var(--text); }
+  .cart-total { font-size:22px; font-weight:900; color:var(--text); }
+  .cart-total span { font-size:12px; color:var(--text3); font-weight:400; }
+  .view-order-btn { width:100%; background:var(--gold); color:#fff; border:none; border-radius:14px; padding:14px; font-family:'Cairo',sans-serif; font-size:15px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:background 0.2s; }
+  .view-order-btn:active { background:var(--gold-dark); }
+
+  /* MODAL */
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:300; display:none; align-items:flex-end; justify-content:center; }
+  .modal-overlay.open { display:flex; animation:fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .modal { background:var(--white); width:100%; max-width:480px; border-radius:24px 24px 0 0; padding:0 0 36px; max-height:85vh; overflow-y:auto; animation:slideUp 0.3s cubic-bezier(.32,1,.36,1); }
+  @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+  .modal-handle { width:36px; height:4px; background:#DDD; border-radius:2px; margin:12px auto 0; }
+  .modal-header { padding:14px 20px 12px; border-bottom:1px solid #EEECE6; display:flex; justify-content:space-between; align-items:center; }
+  .modal-title { font-family:'Amiri',serif; font-size:22px; font-weight:700; }
+  .close-btn { width:32px; height:32px; border-radius:50%; border:none; background:var(--gray1); color:var(--text2); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+
+  .order-items { padding:8px 20px; }
+  .order-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #F5F5F2; gap:10px; }
+  .order-item:last-child { border-bottom:none; }
+  .order-item-left { display:flex; align-items:center; gap:10px; flex:1; }
+  .order-qty { width:26px; height:26px; background:var(--gold-bg); border:1px solid var(--gold-border); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--gold); flex-shrink:0; }
+  .order-item-name { font-size:13.5px; font-weight:600; color:var(--text); }
+  .order-item-price { font-size:14px; font-weight:700; color:var(--gold); white-space:nowrap; }
+
+  .modal-footer { margin:0 20px; padding:14px 0 0; border-top:2px solid #EEECE6; }
+  .total-row { display:flex; justify-content:space-between; align-items:center; }
+  .total-label { font-size:14px; font-weight:600; color:var(--text2); }
+  .total-amount { font-size:28px; font-weight:900; color:var(--text); }
+  .total-amount span { font-size:13px; color:var(--text3); font-weight:400; }
+  .clear-btn { width:100%; margin-top:12px; background:#FFF0EE; border:1.5px solid #FFCDD2; color:var(--red); border-radius:12px; padding:12px; font-family:'Cairo',sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:background 0.15s; }
+  .clear-btn:active { background:#FFCDD2; }
+
+  .empty-state { text-align:center; padding:40px 20px; color:var(--text3); }
+  .empty-icon { font-size:48px; margin-bottom:12px; }
+  .empty-text { font-size:15px; font-weight:600; }
+
+  .footer-note { text-align:center; padding:24px 0 4px; color:var(--text3); font-family:'Amiri',serif; font-size:16px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-circle">R</div>
+      <div class="header-titles">
+        <div class="cafe-name-ar">رياحين كافيه</div>
+        <div class="cafe-name-en">RAYAHEN CAFÉ</div>
+      </div>
+    </div>
+    <div class="ramadan-badge">🌙 منيو رمضان المبارك ✨</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('iftar',this)">
+      <span class="tab-icon">🌅</span>منيو الإفطار
+    </button>
+    <button class="tab" onclick="switchTab('suhoor',this)">
+      <span class="tab-icon">🌙</span>منيو السحور
+    </button>
+  </div>
+
+  <!-- ═══ IFTAR ═══ -->
+  <div class="menu-section active" id="iftar">
+    <div class="section-label">🍽️ وجبات الإفطار</div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">وجبة تشيكن جريل</div></div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>صدور فراخ مع صوص من اختيارك + أرز + بطاطس + سلطة + مشروب رمضاني + شوربة من اختيارك</div>
+      <div class="card-bottom">
+        <div class="price">300 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(1,-1)">−</button><span class="counter-val" id="val-1">0</span><button class="counter-btn add" onclick="change(1,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">وجبة مسحب فراخ</div></div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>فراخ مشوية + أرز + بطاطس + شوربة من اختيارك + سلطة + مشروب رمضاني</div>
+      <div class="card-bottom">
+        <div class="price">350 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(2,-1)">−</button><span class="counter-val" id="val-2">0</span><button class="counter-btn add" onclick="change(2,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">وجبة شيش طاووق</div></div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>شيش طاووق + أرز + بطاطس + شوربة من اختيارك + سلطة + مشروب رمضاني</div>
+      <div class="card-bottom">
+        <div class="price">300 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(3,-1)">−</button><span class="counter-val" id="val-3">0</span><button class="counter-btn add" onclick="change(3,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">وجبة شيش وكفتة</div></div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>شيش + كفتة + أرز + بطاطس + شوربة من اختيارك + سلطة + مشروب رمضاني</div>
+      <div class="card-bottom">
+        <div class="price">350 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(4,-1)">−</button><span class="counter-val" id="val-4">0</span><button class="counter-btn add" onclick="change(4,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">وجبة جولدن رياحين</div></div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>فراخ فرايد + أرز + بطاطس + شوربة من اختيارك + سلطة + مشروب رمضاني</div>
+      <div class="card-bottom">
+        <div class="price">350 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(5,-1)">−</button><span class="counter-val" id="val-5">0</span><button class="counter-btn add" onclick="change(5,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">وجبة سي فود</div></div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>سمك فيليه - جمبري - كاليماري - اصابع كابوريا + أرز + بطاطس + شوربة من اختيارك + سلطة + مشروب رمضاني</div>
+      <div class="card-bottom">
+        <div class="price">550 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(6,-1)">−</button><span class="counter-val" id="val-6">0</span><button class="counter-btn add" onclick="change(6,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card featured">
+      <div class="card-top">
+        <div class="item-name">صينية رياحين</div>
+        <div class="featured-tag">⭐ الأكثر طلباً — وجبة عائلية</div>
+      </div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>فرخة مسحب + شيش + كفتة + سجق + محاش + ممبار + سلطة + 2 طاجن خضار + مشروب رمضاني</div>
+      <div class="card-bottom">
+        <div class="price">1750 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(7,-1)">−</button><span class="counter-val" id="val-7">0</span><button class="counter-btn add" onclick="change(7,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">وجبة فاهيتا فراخ</div></div>
+      <div class="item-desc"><span class="includes">🍴 تشمل</span>قطع فراخ مع الخضار + أرز + بطاطس + شوربة من اختيارك + سلطة + مشروب رمضاني</div>
+      <div class="card-bottom">
+        <div class="price">300 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(8,-1)">−</button><span class="counter-val" id="val-8">0</span><button class="counter-btn add" onclick="change(8,1)">+</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SUHOOR ═══ -->
+  <div class="menu-section" id="suhoor">
+    <div class="section-label">🌙 وجبات السحور</div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">سحور رياحين 1</div></div>
+      <div class="item-desc"><span class="includes">🍴 يشمل</span>فول - بيض - جبنة بالطماطم - بطاطس<br><span style="color:var(--gold);font-size:11px;font-weight:700;margin-top:4px;display:block;">🥛 يُقدم مع زبادي ومشروب رمضاني</span></div>
+      <div class="card-bottom">
+        <div class="price">100 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(9,-1)">−</button><span class="counter-val" id="val-9">0</span><button class="counter-btn add" onclick="change(9,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-top"><div class="item-name">سحور رياحين 2</div></div>
+      <div class="item-desc"><span class="includes">🍴 يشمل</span>فول - بيض - جبنة شيدر أحمر - جبنة رومي - بطاطس<br><span style="color:var(--gold);font-size:11px;font-weight:700;margin-top:4px;display:block;">🥛 يُقدم مع زبادي ومشروب رمضاني</span></div>
+      <div class="card-bottom">
+        <div class="price">150 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(10,-1)">−</button><span class="counter-val" id="val-10">0</span><button class="counter-btn add" onclick="change(10,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card featured">
+      <div class="card-top">
+        <div class="item-name">سحور الصحاب</div>
+        <div class="featured-tag">👥 للمجموعات</div>
+      </div>
+      <div class="item-desc"><span class="includes">🍴 يشمل</span>2 فول - 2 بطاطس - 1 أومليت - 2 جبنة بالطماطم + طاسة جبنة سايحة<br><span style="color:var(--gold);font-size:11px;font-weight:700;margin-top:4px;display:block;">🥛 يُقدم مع 2 زبادي و 2 مشروب رمضاني</span></div>
+      <div class="card-bottom">
+        <div class="price">250 <span>جنيه</span></div>
+        <div class="counter"><button class="counter-btn minus" onclick="change(11,-1)">−</button><span class="counter-val" id="val-11">0</span><button class="counter-btn add" onclick="change(11,1)">+</button></div>
+      </div>
+    </div>
+
+    <div class="sub-title">أومليت وطواسي</div>
+    <div class="omelette-grid">
+      <div class="mini-card">
+        <div class="mini-name">أومليت</div>
+        <div class="mini-bottom"><div class="mini-price">50 <span>ج</span></div>
+        <div class="mini-counter counter"><button class="counter-btn minus" onclick="change(12,-1)">−</button><span class="counter-val" id="val-12">0</span><button class="counter-btn add" onclick="change(12,1)">+</button></div></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-name">إسبانش أومليت</div>
+        <div class="mini-bottom"><div class="mini-price">60 <span>ج</span></div>
+        <div class="mini-counter counter"><button class="counter-btn minus" onclick="change(13,-1)">−</button><span class="counter-val" id="val-13">0</span><button class="counter-btn add" onclick="change(13,1)">+</button></div></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-name">أومليت بالسجق</div>
+        <div class="mini-bottom"><div class="mini-price">75 <span>ج</span></div>
+        <div class="mini-counter counter"><button class="counter-btn minus" onclick="change(14,-1)">−</button><span class="counter-val" id="val-14">0</span><button class="counter-btn add" onclick="change(14,1)">+</button></div></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-name">أومليت بسطرمة</div>
+        <div class="mini-bottom"><div class="mini-price">85 <span>ج</span></div>
+        <div class="mini-counter counter"><button class="counter-btn minus" onclick="change(15,-1)">−</button><span class="counter-val" id="val-15">0</span><button class="counter-btn add" onclick="change(15,1)">+</button></div></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-name">طاسة سجق بالجبنة</div>
+        <div class="mini-bottom"><div class="mini-price">110 <span>ج</span></div>
+        <div class="mini-counter counter"><button class="counter-btn minus" onclick="change(16,-1)">−</button><span class="counter-val" id="val-16">0</span><button class="counter-btn add" onclick="change(16,1)">+</button></div></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-name">طاسة سطرمة بالجبنة</div>
+        <div class="mini-bottom"><div class="mini-price">120 <span>ج</span></div>
+        <div class="mini-counter counter"><button class="counter-btn minus" onclick="change(17,-1)">−</button><span class="counter-val" id="val-17">0</span><button class="counter-btn add" onclick="change(17,1)">+</button></div></div>
+      </div>
+    </div>
+    <div class="footer-note">رياحين .... بالخير جايين 🌙</div>
+    <div style="text-align:center;padding:10px 0 0;font-size:9px;color:#CCCCCC;letter-spacing:0.5px;">powered by : Mustafa Gad</div>
+  </div>
+
+</div>
+
+<!-- CART BAR -->
+<div class="cart-bar hidden" id="cartBar">
+  <div class="cart-summary">
+    <div class="cart-count">طلبك: <strong id="cartCount">0</strong> صنف</div>
+    <div class="cart-total" id="cartTotal">0 <span>جنيه</span></div>
+  </div>
+  <button class="view-order-btn" onclick="openModal()">🧾 عرض الطلب وحساب الإجمالي</button>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title">🧾 تفاصيل طلبك</div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="order-items" id="orderItems"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+const items = {
+  1:{name:'وجبة تشيكن جريل',price:300},
+  2:{name:'وجبة مسحب فراخ',price:350},
+  3:{name:'وجبة شيش طاووق',price:300},
+  4:{name:'وجبة شيش وكفتة',price:350},
+  5:{name:'وجبة جولدن رياحين',price:350},
+  6:{name:'وجبة سي فود',price:550},
+  7:{name:'صينية رياحين',price:1750},
+  8:{name:'وجبة فاهيتا فراخ',price:300},
+  9:{name:'سحور رياحين 1',price:100},
+  10:{name:'سحور رياحين 2',price:150},
+  11:{name:'سحور الصحاب',price:250},
+  12:{name:'أومليت',price:50},
+  13:{name:'إسبانش أومليت',price:60},
+  14:{name:'أومليت بالسجق',price:75},
+  15:{name:'أومليت بسطرمة',price:85},
+  16:{name:'طاسة سجق بالجبنة',price:110},
+  17:{name:'طاسة سطرمة بالجبنة',price:120}
+};
+
+const cart = {};
+
+function change(id, delta) {
+  cart[id] = Math.max(0, (cart[id]||0) + delta);
+  document.getElementById('val-'+id).textContent = cart[id];
+  updateCartBar();
+}
+
+function updateCartBar() {
+  let total=0, count=0;
+  for(const id in cart){ if(cart[id]>0){ total+=cart[id]*items[id].price; count+=cart[id]; } }
+  const bar = document.getElementById('cartBar');
+  if(count===0){ bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').innerHTML = total.toLocaleString()+' <span>جنيه</span>';
+}
+
+function openModal() {
+  let html='', total=0, count=0;
+  for(const id in cart){
+    if(cart[id]>0){
+      const sub = cart[id]*items[id].price; total+=sub; count+=cart[id];
+      html += `<div class="order-item"><div class="order-item-left"><div class="order-qty">${cart[id]}</div><div class="order-item-name">${items[id].name}</div></div><div class="order-item-price">${sub.toLocaleString()} ج</div></div>`;
+    }
+  }
+  if(count===0){
+    document.getElementById('orderItems').innerHTML='<div class="empty-state"><div class="empty-icon">🛒</div><div class="empty-text">لم تضف أي أصناف بعد</div></div>';
+    document.getElementById('modalFooter').innerHTML='';
+  } else {
+    document.getElementById('orderItems').innerHTML=html;
+    document.getElementById('modalFooter').innerHTML=`
+      <div class="total-row"><div class="total-label">الإجمالي (${count} صنف)</div><div class="total-amount">${total.toLocaleString()} <span>جنيه</span></div></div>
+      <button class="clear-btn" onclick="clearCart()">🗑️ مسح الطلب</button>`;
+  }
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalOutside(e){ if(e.target===document.getElementById('modalOverlay')) closeModal(); }
+
+function clearCart(){
+  for(const id in cart){ cart[id]=0; const el=document.getElementById('val-'+id); if(el) el.textContent='0'; }
+  updateCartBar(); closeModal();
+}
+
+function switchTab(tab, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.menu-section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
